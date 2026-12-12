@@ -1,10 +1,6 @@
-// ============================================================
-// Incident.h  (shared by all members)
 // Basic records used everywhere in the project.
-// ============================================================
 #ifndef INCIDENT_H
 #define INCIDENT_H
-
 #include <string>
 
 // Status of an incident
@@ -14,9 +10,9 @@ const int STATUS_RESOLVED   = 2;   // case closed
 
 // One registered emergency incident
 struct Incident {
-    int id;                  // unique ID, e.g. 1001
+    int id;                  
     std::string callerName;  // who reported it
-    std::string type;        // Road Accident, Fire, Medical, ...
+    std::string type;        // Road Accident,Fire,Medical 
     int location;            // index of the location in the road graph
     int severity;            // 1 (low) ... 5 (critical)
     int status;              // STATUS_PENDING / DISPATCHED / RESOLVED
@@ -36,5 +32,4 @@ inline std::string statusToString(int status) {
     if (status == STATUS_RESOLVED)   return "Resolved";
     return "Unknown";
 }
-
 #endif
