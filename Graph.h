@@ -1,5 +1,4 @@
-// Edge weight = distance in km.
-
+#ifndef GRAPH_H
 #define GRAPH_H
 
 #include <string>

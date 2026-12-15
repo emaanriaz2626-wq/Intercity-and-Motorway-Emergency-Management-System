@@ -1,0 +1,5 @@
+1001|Emaan|Road Accident|2|4|0
+1002|amna|Medical Emergency|16|3|0
+1003|MM|Natural Disaster|4|5|1
+1004|KK|Medical Emergency|8|5|0
+1005|tt|Crime|15|2|0

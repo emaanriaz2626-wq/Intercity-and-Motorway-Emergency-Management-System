@@ -1,0 +1,41 @@
+# Road map. Locations are numbered from 0 in the order listed.
+[LOCATIONS]
+Peshawar|1|Lady Reading Hospital
+Mardan|1|Mardan Medical Complex
+Swabi Interchange|0|
+Topi|1|GIKI Medical Centre
+Islamabad|1|PIMS Hospital
+Rawalpindi|1|Holy Family Hospital
+Abbottabad|1|Ayub Teaching Hospital
+Chakri Interchange|0|
+Kallar Kahar|0|
+Bhera Interchange|0|
+Sargodha|1|DHQ Hospital Sargodha
+Pindi Bhattian|0|
+Faisalabad|1|Allied Hospital
+Lahore|1|Mayo Hospital
+Gujranwala|1|DHQ Hospital Gujranwala
+Sialkot|0|
+Multan|1|Nishtar Hospital
+[ROADS]
+0|2|75
+0|1|60
+1|2|35
+2|4|85
+2|3|20
+4|7|40
+4|6|120
+4|5|15
+5|14|220
+5|7|30
+7|8|70
+8|9|60
+9|11|75
+9|10|45
+11|13|100
+11|12|75
+12|16|240
+13|15|125
+13|14|70
+13|16|340
+14|15|55
