@@ -1,2 +1,3 @@
 admin|admin123|admin
 operator|op123|operator
+operator2|12345|operator

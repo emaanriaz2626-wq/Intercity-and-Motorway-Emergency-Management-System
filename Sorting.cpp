@@ -39,14 +39,3 @@ void quickSort(Incident* arr[], int low, int high, int sortKey) {
         quickSort(arr, p + 1, high, sortKey);
     }
 }
-
-int binarySearchById(Incident* arr[], int n, int id) {
-    int low = 0, high = n - 1;
-    while (low <= high) {
-        int mid = low + (high - low) / 2;
-        if (arr[mid]->id == id) return mid;
-        if (arr[mid]->id < id) low = mid + 1;
-        else high = mid - 1;
-    }
-    return -1;
-}

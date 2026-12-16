@@ -312,12 +312,11 @@ void EmergencySystem::sortAndSearchMenu() const {
         cout << "  No incidents recorded." << endl;
         return;
     }
-    cout << "\n--- SORT AND SEARCH ---" << endl;
+    cout << "\n--- SORT INCIDENTS ---" << endl;
     cout << "  1. Sort by severity (quick sort)" << endl;
     cout << "  2. Sort by ID (quick sort)" << endl;
-    cout << "  3. Binary search by ID" << endl;
     cout << "  0. Back" << endl;
-    int choice = readInt("Choice: ", 0, 3);
+    int choice = readInt("Choice: ", 0, 2);
     if (choice == 0) return;
 
     // copy pointers from the list into an array, so the list itself
@@ -325,21 +324,9 @@ void EmergencySystem::sortAndSearchMenu() const {
     Incident** arr = new Incident*[incidents.size()];
     int n = incidents.toArray(arr);
 
-    if (choice == 1 || choice == 2) {
-        quickSort(arr, 0, n - 1, choice == 1 ? SORT_BY_SEVERITY : SORT_BY_ID);
-        printTableHeader();
-        for (int i = 0; i < n; i++) printIncidentRow(*arr[i]);
-    } else {
-        int id = readInt("Enter incident ID: ", 0, 999999999);
-        quickSort(arr, 0, n - 1, SORT_BY_ID);   // binary search needs sorted data
-        int pos = binarySearchById(arr, n, id);
-        if (pos == -1) {
-            cout << "  ID " << id << " not found." << endl;
-        } else {
-            cout << "  Found at index " << pos << " of the sorted array:" << endl;
-            printIncidentDetails(*arr[pos]);
-        }
-    }
+    quickSort(arr, 0, n - 1, choice == 1 ? SORT_BY_SEVERITY : SORT_BY_ID);
+    printTableHeader();
+    for (int i = 0; i < n; i++) printIncidentRow(*arr[i]);
     delete[] arr;
 }
 
@@ -452,7 +439,7 @@ void EmergencySystem::run() {
         cout << "  6. Mark incident as resolved" << endl;
         cout << "  7. Delete incident" << endl;
         cout << "  8. View all incidents" << endl;
-        cout << "  9. Sort and binary search" << endl;
+        cout << "  9. Sort incidents" << endl;
         cout << " 10. Road network and routes" << endl;
         cout << " 11. View AVL tree and heap" << endl;
         cout << " 12. Undo last action" << endl;

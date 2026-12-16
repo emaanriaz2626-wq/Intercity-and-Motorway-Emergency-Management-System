@@ -3,16 +3,16 @@
 #include <iomanip>
 using namespace std;
 
-Graph::Graph() {
+Graph::Graph(){
     count = 0;
     for (int i = 0; i < MAX_LOCATIONS; i++) nodes[i].edges = nullptr;
 }
 
-Graph::~Graph() {
+Graph::~Graph(){
     clear();
 }
 
-int Graph::addLocation(const string& name, bool hasHospital, const string& hospitalName) {
+int Graph::addLocation(const string& name, bool hasHospital, const string& hospitalName){
     if (count == MAX_LOCATIONS) return -1;  // array is full
     nodes[count].name = name;
     nodes[count].hasHospital = hasHospital;
@@ -22,7 +22,7 @@ int Graph::addLocation(const string& name, bool hasHospital, const string& hospi
     return count - 1;
 }
 
-bool Graph::addRoad(int u, int v, int km) {  // u and v are the two ends of the road. km = the leangth of the road in km.
+bool Graph::addRoad(int u, int v, int km){  // u and v are the two ends of the road. km = the leangth of the road in km.
     if (!isValid(u) || !isValid(v) || u == v || km <= 0) return false; 
 
     // inserting at the head of u's list
@@ -50,19 +50,21 @@ void Graph::dijkstra(int src, int dist[], int parent[]) const {
     }
     dist[src] = 0;
 
-    for (int step = 0; step < count; step++) {
+    for(int step = 0; step < count; step++){
         
         int u = -1;
-        for (int i = 0; i < count; i++) {
-            if (!visited[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u]))
+        for (int i = 0; i < count; i++){
+            if(!visited[i] && dist[i] != INF && (u == -1 || dist[i] < dist[u])){
                 u = i;
+            }
+                
         }
         if (u == -1) break;       
         visited[u] = true;
 
-        for (Edge* e = nodes[u].edges; e != nullptr; e = e->next) {
+        for (Edge* e = nodes[u].edges; e != nullptr; e = e->next){
             int v = e->to;
-            if (!visited[v] && dist[u] + e->distance < dist[v]) {
+            if (!visited[v] && dist[u] + e->distance < dist[v]){
                 dist[v] = dist[u] + e->distance;
                 parent[v] = u;
             }
@@ -175,7 +177,7 @@ Edge* Graph::getEdges(int index) const {
     return nodes[index].edges;
 }
 
-void Graph::clear() {
+void Graph::clear(){
     for (int i = 0; i < count; i++) {
         Edge* e = nodes[i].edges;
         while (e != nullptr) {

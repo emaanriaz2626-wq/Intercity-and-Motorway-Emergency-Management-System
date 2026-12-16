@@ -47,7 +47,7 @@ private:
     void resolveIncident();
     void deleteIncident();
     void viewAllIncidents() const;  // linked list
-    void sortAndSearchMenu() const; // quick sort + binary search
+    void sortAndSearchMenu() const; // quick sort
     void roadNetworkMenu() const;   // graph + Dijkstra
     void showStructures() const;    // AVL drawing + heap
     void undoLastAction();          // stack
