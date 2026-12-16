@@ -3,7 +3,7 @@
 
 #include <string>
 
-const int MAX_LOCATIONS = 50;
+const int MAX_LOCATIONS = 150;
 const int INF = 1000000000;   
 
 struct Edge {

@@ -127,7 +127,7 @@ void Graph::showRouteToNearestHospital(int src) const {
 void Graph::displayNetwork() const {
     cout << "\n  Road network (adjacency list):" << endl;
     for (int i = 0; i < count; i++) {
-        cout << "  [" << setw(2) << i << "] " << nodes[i].name;
+        cout << "  [" << setw(3) << i << "] " << nodes[i].name;
         if (nodes[i].hasHospital) cout << " (H)";
         cout << "\n        -> ";
         if (nodes[i].edges == nullptr) cout << "no roads";
@@ -142,7 +142,7 @@ void Graph::displayNetwork() const {
 
 void Graph::listLocations() const {
     for (int i = 0; i < count; i++) {
-        cout << "  " << setw(2) << i << ". " << nodes[i].name;
+        cout << "  " << setw(3) << i << ". " << nodes[i].name;
         if (nodes[i].hasHospital) cout << " (H)";
         cout << endl;
     }

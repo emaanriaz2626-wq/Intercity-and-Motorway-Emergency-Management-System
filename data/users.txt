@@ -1,3 +1,4 @@
 admin|admin123|admin
 operator|op123|operator
 operator2|12345|operator
+rumaisa|456|operator
